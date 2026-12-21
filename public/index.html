@@ -59,7 +59,9 @@ b,strong{color:var(--white);font-weight:700}
 .fkeys a:hover{background:var(--black);color:var(--yellow)}
 
 /* banner */
-.hero{padding:3em 0 2em}
+.hero{padding:3em 0 2em;display:grid;grid-template-columns:minmax(0,1fr) 34ch;gap:0 4ch;align-items:start}
+.about{margin:1em 0 0;font-size:.95em}
+.about p+p{margin-top:.75em}
 .banner{display:block;width:min(100%,46ch);height:auto;margin-bottom:2em}
 .hero p{max-width:72ch;margin-bottom:1em}
 .hero .tag{color:var(--lcyan)}
@@ -80,7 +82,7 @@ th:nth-child(2){color:var(--white)}
 .win{position:relative;border:4px double var(--white);padding:1.5em 3ch 1.25em;margin:3em 0}
 .win > h2{position:absolute;top:-.8em;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--yellow);font-size:1em;font-weight:700;padding:0 1ch;white-space:nowrap}
 .win.single{border:2px solid var(--gray)}
-.sig{color:var(--white)}
+.sig{color:var(--white);text-align:right}
 .win p+p{margin-top:1em}
 h3{font-size:1em;color:var(--white);font-weight:700;margin:1.5em 0 .5em}
 h3:first-child{margin-top:0}
@@ -133,6 +135,7 @@ figure .screen{margin-top:.5em}
 
 footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.about{margin-top:2.5em}}
 @media(max-width:700px){
   body{font-size:15px}
   .cols,.keys,.lede{color:var(--yellow);margin:0 0 1em}
@@ -161,10 +164,18 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 <main class="page" id="top">
 
 <section class="hero">
+<div class="lead">
 <svg class="banner" viewBox="0 0 282 66" role="img" aria-label="Dornix"><g fill="#000" transform="translate(6 6)"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g><g fill="#ffff55"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g></svg>
   <h1>Modern software for your terminal.</h1>
   <p><b>Dornix Software</b> makes programs that open instantly, show every command in a menu and never make you guess. The first one is <b>Dornix Editor</b>, the word processor for your terminal: every command in an F10 menu, tables drawn with the arrow keys, spell check and proper typography. And it opens the old Cyrillic files other editors turn into gibberish.</p>
   <p class="tag">Dornix Editor 0.4.3 · Free and open source (MIT) · Linux, macOS, Windows · <a href="#install">Install in one command</a></p>
+</div>
+<aside class="win single about" id="about">
+  <h2>About</h2>
+  <p>Dornix Software is an independent project by one developer. I make the kind of programs I miss: text-mode tools that put everything on screen, work fine over ssh and stay out of your way. No accounts, no telemetry.</p>
+  <p>Ideas and bug reports are welcome on <a href="https://github.com/mapletale/dornix-editor/issues">GitHub</a>.</p>
+  <p class="sig">— mapletale</p>
+</aside>
 </section>
 
 <div class="screen"><a href="assets/ded-main.webp" aria-label="Open full-size screenshot"><img src="assets/ded-main.webp" width="1800" height="960" alt="Dornix Editor in the classic blue theme: menu bar, a document with a double-line table, Russian and Greek text, spelling mistakes underlined, status line and function key bar"></a>
@@ -277,12 +288,6 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
   <p style="margin-top:1em">Ctrl+C, Ctrl+V and Ctrl+S work as everywhere else. Every key can be changed in <b>keys.json</b>.</p>
 </section>
 
-<section class="win single" id="about">
-  <h2>About</h2>
-  <p>Dornix Software is an independent project by one developer. I make the kind of programs I miss: text-mode tools that show every command on screen, work fine over ssh and stay out of your way. No accounts, no telemetry.</p>
-  <p>Ideas and bug reports are welcome on <a href="https://github.com/mapletale/dornix-editor/issues">GitHub</a>. <span class="sig">— mapletale</span></p>
-</section>
-
 <footer>© 2026 Dornix Software · Dornix Editor is open source under the MIT License · <a href="https://github.com/mapletale/dornix-editor">github.com/mapletale/dornix-editor</a></footer>
 
 </main>
@@ -334,13 +339,13 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 
   // status line shows the current section
   const where = document.getElementById('where'), menu = document.querySelectorAll('.menu a[href^="#"]');
-  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts', about:'~/dornix.com/about'};
+  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts'};
   const seen = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     const id = en.target.id; where.textContent = names[id] || names.top;
     menu.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id && id !== 'top'));
   }), {rootMargin:'-40% 0px -55% 0px'});
-  ['top','editor','compare','install','keys','about'].forEach(id => seen.observe(document.getElementById(id)));
+  ['top','editor','compare','install','keys'].forEach(id => seen.observe(document.getElementById(id)));
 
 }
 </script>
