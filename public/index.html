@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dornix Software — Modern software for your terminal</title>
-<meta name="claude:search" content="Website for Dornix Software, modern software for the terminal, styled as a classic blue text-mode screen with a menu bar, double-line frames and a function key bar. It presents Dornix Editor (ded), a word processor for the terminal, with screenshots, a comparison with nano, micro and vim, shortcuts and an install command. Retro DOS word processor look.">
-<meta name="description" content="Dornix Editor (ded) is a word processor for the terminal: F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect, DOCX export and lossless Cyrillic encodings. Free and open source (MIT) for Linux, macOS and Windows.">
+<meta name="claude:search" content="Website for Dornix Software, modern software for the terminal, styled as a classic blue text-mode screen with a menu bar, double-line frames and a function key bar. It presents Dornix Editor (ded), a word processor for the terminal, with screenshots, a reading mode for books, a comparison with nano, micro and vim, shortcuts and an install command. Retro DOS word processor look.">
+<meta name="description" content="Dornix Editor (ded) is a word processor for the terminal: F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect, DOCX export, lossless Cyrillic encodings and a reading mode for FB2 and EPUB books. Free and open source (MIT) for Linux, macOS and Windows.">
 <meta name="keywords" content="Dornix Software, Dornix Editor, ded, terminal word processor, terminal text editor, console editor, TUI, text mode, box drawing, Cyrillic encodings">
 <meta name="author" content="Dornix Software">
 <meta name="robots" content="index, follow">
@@ -66,6 +66,7 @@ b,strong{color:var(--white);font-weight:700}
 .hero p{max-width:72ch;margin-bottom:1em}
 .hero .tag{color:var(--lcyan)}
 h1{font-size:clamp(1.5em,3.4vw,2em);line-height:1.25;color:var(--white);margin-bottom:.75em;font-weight:700}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
 .lede{color:var(--yellow);margin:0 0 1em}
 .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
 .pillars h3{color:var(--yellow);margin-top:1.5em}
@@ -152,12 +153,13 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 <nav class="menu" aria-label="Main">
   <a href="#top"><u>D</u>ornix</a>
   <a href="#editor"><u>E</u>ditor</a>
+  <a href="#books"><u>B</u>ooks</a>
   <a href="#compare"><u>C</u>ompare</a>
   <a href="#install"><u>I</u>nstall</a>
   <a href="#keys">S<u>h</u>ortcuts</a>
   <a href="#about"><u>A</u>bout</a>
   <a href="https://github.com/mapletale/dornix-editor"><u>S</u>ource</a>
-  <span class="r">ded 0.4.3</span>
+  <span class="r">ded 0.5.0</span>
 </nav>
 
 <main class="page" id="top">
@@ -166,8 +168,8 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 <div class="lead">
 <svg class="banner" viewBox="0 0 282 66" role="img" aria-label="Dornix"><g fill="#000" transform="translate(6 6)"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g><g fill="#ffff55"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g></svg>
   <h1>Modern software for your terminal.</h1>
-  <p><b>Dornix Software</b> makes programs that open instantly, show every command in a menu and never make you guess. The first one is <b>Dornix Editor</b>, the word processor for your terminal: every command in an F10 menu, tables drawn with the arrow keys, spell check and proper typography. And it opens the old Cyrillic files other editors turn into gibberish.</p>
-  <p class="tag">Dornix Editor 0.4.3 · Free and open source (MIT) · Linux, macOS, Windows · <a href="#install">Install in one command</a></p>
+  <p><b>Dornix Software</b> makes programs that open instantly, show every command in a menu and never make you guess. The first one is <b>Dornix Editor</b>, the word processor for your terminal: every command in an F10 menu, tables drawn with the arrow keys, spell check and proper typography. And it opens the old Cyrillic files other editors turn into gibberish. When the writing is done, it reads books too.</p>
+  <p class="tag">Dornix Editor 0.5.0 · Free and open source (MIT) · Linux, macOS, Windows · <a href="#install">Install in one command</a></p>
 </div>
 <aside class="win single about" id="about">
   <h2>About</h2>
@@ -202,6 +204,19 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
       <p>Menus show every command with its key. The bottom line says what F1 to F10 do. Ctrl+C, Ctrl+V and Ctrl+S work as you expect, and Alt+letter works in any keyboard layout.</p>
     </div>
   </div>
+</section>
+
+<section class="win" id="books">
+  <h2>Reading mode</h2>
+  <h3 class="lede">Read books right in the terminal.</h3>
+  <p>FB2, EPUB, DOCX and ODT open as books, and any text, HTML or Markdown file can be read with <b>Shift+F3</b>. Wide screens get a two-page spread, chapters start on a new page, and ded remembers where you stopped in every book. The file is never changed.</p>
+  <div class="screen"><a href="assets/ded-book.webp" aria-label="Open full-size screenshot"><img src="assets/ded-book.webp" width="2160" height="1120" loading="lazy" alt="Reading mode: a two-page spread with the title page on the left and Chapter I of Alice's Adventures in Wonderland, justified, on the right"></a></div>
+  <ul class="sq cols2">
+    <li>Tab opens the contents, / searches</li>
+    <li>G jumps to a page or a percent</li>
+    <li>J justifies lines like a printed book</li>
+    <li>Windows-1251, KOI8-R and CP866 in FB2 and TXT</li>
+  </ul>
 </section>
 
 <section class="win" id="compare">
@@ -283,6 +298,8 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
     <div><span>Spelling</span><kbd>Ctrl+F7</kbd></div>
     <div><span>Next window</span><kbd>F6</kbd></div>
     <div><span>Undo / redo</span><kbd>Ctrl+Z / Y</kbd></div>
+    <div><span>Read as a book</span><kbd>Shift+F3</kbd></div>
+    <div><span>Hex view</span><kbd>Ctrl+F3</kbd></div>
   </div>
   <p style="margin-top:1em">Ctrl+C, Ctrl+V and Ctrl+S work as everywhere else. Every key can be changed in <b>keys.json</b>.</p>
 </section>
@@ -338,13 +355,13 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 
   // status line shows the current section
   const where = document.getElementById('where'), menu = document.querySelectorAll('.menu a[href^="#"]');
-  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts'};
+  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', books:'~/dornix.com/books', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts'};
   const seen = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     const id = en.target.id; where.textContent = names[id] || names.top;
     menu.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id && id !== 'top'));
   }), {rootMargin:'-40% 0px -55% 0px'});
-  ['top','editor','compare','install','keys'].forEach(id => seen.observe(document.getElementById(id)));
+  ['top','editor','books','compare','install','keys'].forEach(id => seen.observe(document.getElementById(id)));
 
 }
 </script>
