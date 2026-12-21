@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dornix Editor — the word processor for your terminal</title>
-<meta name="claude:search" content="Website for Dornix, software for the terminal, styled as a classic blue text-mode screen with a menu bar, double-line frames and a function key bar. It presents Dornix Editor (ded), a word processor for the terminal, with screenshots, a comparison with nano, micro and vim, shortcuts and an install command, and Dornix OS, an operating system in research. Retro DOS word processor look.">
+<title>Dornix Software — Modern software for your terminal</title>
+<meta name="claude:search" content="Website for Dornix Software, modern software for the terminal, styled as a classic blue text-mode screen with a menu bar, double-line frames and a function key bar. It presents Dornix Editor (ded), a word processor for the terminal, with screenshots, a comparison with nano, micro and vim, shortcuts and an install command. Retro DOS word processor look.">
 <meta name="description" content="Dornix Editor (ded) is a word processor for the terminal: F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect, DOCX export and lossless Cyrillic encodings. Free and open source (MIT) for Linux, macOS and Windows.">
-<meta name="keywords" content="Dornix, Dornix Editor, ded, terminal text editor, console editor, TUI, text mode, curses, Python, Dornix OS">
-<meta name="author" content="Dornix">
+<meta name="keywords" content="Dornix Software, Dornix Editor, ded, terminal word processor, terminal text editor, console editor, TUI, text mode, box drawing, Cyrillic encodings">
+<meta name="author" content="Dornix Software">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0000aa">
 <link rel="canonical" href="https://dornix.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dornix">
+<meta property="og:site_name" content="Dornix Software">
 <meta property="og:title" content="Dornix Editor — the word processor for your terminal">
 <meta property="og:description" content="F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect and DOCX export. Free and open source.">
 <meta property="og:url" content="https://dornix.com/">
@@ -64,6 +64,7 @@ b,strong{color:var(--white);font-weight:700}
 .hero p{max-width:72ch;margin-bottom:1em}
 .hero .tag{color:var(--lcyan)}
 h1{font-size:clamp(1.5em,3.4vw,2em);line-height:1.25;color:var(--white);margin-bottom:.75em;font-weight:700}
+.lede{color:var(--yellow);margin:0 0 1em}
 .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
 .pillars h3{color:var(--yellow);margin-top:1.5em}
 .scroll{overflow-x:auto}
@@ -79,6 +80,7 @@ th:nth-child(2){color:var(--white)}
 .win{position:relative;border:4px double var(--white);padding:1.5em 3ch 1.25em;margin:3em 0}
 .win > h2{position:absolute;top:-.8em;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--yellow);font-size:1em;font-weight:700;padding:0 1ch;white-space:nowrap}
 .win.single{border:2px solid var(--gray)}
+.sig{color:var(--white)}
 .win p+p{margin-top:1em}
 h3{font-size:1em;color:var(--white);font-weight:700;margin:1.5em 0 .5em}
 h3:first-child{margin-top:0}
@@ -128,29 +130,19 @@ figure{display:none}
 figure.on{display:block}
 figure .screen{margin-top:.5em}
 
-/* concept terminal */
-.term{background:var(--black);color:var(--gray);padding:1em 2ch;height:20em;overflow:hidden;white-space:pre-wrap;margin:1.5em 0 1.5em}
-.term .p{color:var(--lcyan)}.term .c{color:var(--white)}.term .h{color:#55ff55}
-.cur{display:inline-block;width:1ch;height:1.1em;background:var(--gray);vertical-align:text-bottom;animation:blink 1s step-end infinite}
-@keyframes blink{50%{opacity:0}}
-form.wait{display:flex;flex-wrap:wrap;gap:1em 3ch;align-items:center;margin-top:1em}
-form.wait input{flex:1 1 30ch;font:16px var(--mono);background:var(--black);color:var(--yellow);border:0;padding:.5em 1ch;min-height:44px}
-form.wait input::placeholder{color:#777}
-form.wait input:focus{outline:2px solid var(--white)}
-#formmsg{margin-top:1em;min-height:1.5em}
 
 footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 
 @media(max-width:700px){
   body{font-size:15px}
-  .cols,.keys,.pillars{grid-template-columns:minmax(0,1fr)}
+  .cols,.keys,.lede{color:var(--yellow);margin:0 0 1em}
+.pillars{grid-template-columns:minmax(0,1fr)}
   .win{padding:1.5em 1.5ch 1em}
   .screen,.dialog{margin-right:1ch;box-shadow:1ch .7em 0 var(--black)}
   .status span+span{display:none}
   table{font-size:13px;min-width:0}
   th,td{padding:.3em .6ch}
 }
-@media(prefers-reduced-motion:reduce){.cur{animation:none}}
 </style>
 </head>
 <body>
@@ -161,7 +153,7 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
   <a href="#compare"><u>C</u>ompare</a>
   <a href="#install"><u>I</u>nstall</a>
   <a href="#keys">S<u>h</u>ortcuts</a>
-  <a href="#os"><u>O</u>S</a>
+  <a href="#about"><u>A</u>bout</a>
   <a href="https://github.com/mapletale/dornix-editor"><u>S</u>ource</a>
   <span class="r">ded 0.4.3</span>
 </nav>
@@ -170,16 +162,17 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 
 <section class="hero">
 <svg class="banner" viewBox="0 0 282 66" role="img" aria-label="Dornix"><g fill="#000" transform="translate(6 6)"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g><g fill="#ffff55"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g></svg>
-  <h1>The word processor for your terminal.</h1>
-  <p>Dornix Editor brings back the classic DOS word processor: every command in an F10 menu, tables drawn with the arrow keys, spell check and proper typography. And it opens the old Cyrillic files other editors turn into gibberish.</p>
-  <p class="tag">Free and open source (MIT) · Linux, macOS, Windows · <a href="#install">Install in one command</a></p>
+  <h1>Modern software for your terminal.</h1>
+  <p><b>Dornix Software</b> makes programs that open instantly, show every command in a menu and never make you guess. The first one is <b>Dornix Editor</b>, the word processor for your terminal: every command in an F10 menu, tables drawn with the arrow keys, spell check and proper typography. And it opens the old Cyrillic files other editors turn into gibberish.</p>
+  <p class="tag">Dornix Editor 0.4.3 · Free and open source (MIT) · Linux, macOS, Windows · <a href="#install">Install in one command</a></p>
 </section>
 
 <div class="screen"><a href="assets/ded-main.webp" aria-label="Open full-size screenshot"><img src="assets/ded-main.webp" width="1800" height="960" alt="Dornix Editor in the classic blue theme: menu bar, a document with a double-line table, Russian and Greek text, spelling mistakes underlined, status line and function key bar"></a>
 </div>
 
 <section class="win" id="editor">
-  <h2>Made for text, not code</h2>
+  <h2>Dornix Editor</h2>
+  <h3 class="lede">The word processor for your terminal. Made for text, not code.</h3>
   <p>Terminal editors are built for programmers. <b>ded</b> is built for people who write: notes, letters, reports, README files, logs and tables, on a laptop or on a server over ssh.</p>
   <div class="pillars">
     <div>
@@ -284,19 +277,13 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
   <p style="margin-top:1em">Ctrl+C, Ctrl+V and Ctrl+S work as everywhere else. Every key can be changed in <b>keys.json</b>.</p>
 </section>
 
-<section class="win single" id="os">
-  <h2>Dornix OS · in research</h2>
-  <p>An operating system you configure by saying what you want. A local model turns the request into declarative NixOS configuration, shows it to you before anything changes, and every change can be rolled back at boot. Nothing leaves your machine.</p>
-  <div class="term" id="term" aria-hidden="true"></div>
-  <p>Leave an address to hear when there is something to try.</p>
-  <form class="wait" id="wait" action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
-    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
-    <button class="btn def" type="submit">  Notify me  </button>
-  </form>
-  <p id="formmsg" role="status"></p>
+<section class="win single" id="about">
+  <h2>About</h2>
+  <p>Dornix Software is an independent project by one developer. I make the kind of programs I miss: text-mode tools that show every command on screen, work fine over ssh and stay out of your way. No accounts, no telemetry.</p>
+  <p>Ideas and bug reports are welcome on <a href="https://github.com/mapletale/dornix-editor/issues">GitHub</a>. <span class="sig">— mapletale</span></p>
 </section>
 
-<footer>© 2026 Dornix · Dornix Editor is open source under the MIT License · <a href="https://github.com/mapletale/dornix-editor">github.com/mapletale/dornix-editor</a></footer>
+<footer>© 2026 Dornix Software · Dornix Editor is open source under the MIT License · <a href="https://github.com/mapletale/dornix-editor">github.com/mapletale/dornix-editor</a></footer>
 
 </main>
 
@@ -308,8 +295,7 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
     <a href="https://github.com/mapletale/dornix-editor"><i>3</i><span>Source</span></a>
     <a href="#editor"><i>4</i><span>Editor</span></a>
     <a href="#keys"><i>5</i><span>Keys</span></a>
-    <a href="#os"><i>6</i><span>OS</span></a>
-    <a href="https://github.com/mapletale/dornix-editor/issues"><i>7</i><span>Bugs</span></a>
+    <a href="https://github.com/mapletale/dornix-editor/issues"><i>6</i><span>Bugs</span></a>
     <a href="#top"><i>10</i><span>Top</span></a>
   </nav>
 </div>
@@ -338,70 +324,24 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
     setTimeout(() => { copy.textContent = '  Copy  '; }, 1600);
   });
 
-  // waitlist
-  const form = document.getElementById('wait'), msg = document.getElementById('formmsg');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (form.action.includes('YOUR_FORM_ID')) { msg.textContent = 'The list opens soon. Thank you.'; return; }
-    msg.textContent = 'Sending...';
-    try {
-      const r = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
-      msg.textContent = r.ok ? 'Done. We will write when there is news.' : 'Error. Please try again.';
-      if (r.ok) form.reset();
-    } catch (err) { msg.textContent = 'Network error. Please try again.'; }
-  });
-
   // number keys work like the function key bar
   const fk = [...document.querySelectorAll('.fkeys a')];
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-    const i = '1234567'.indexOf(e.key);
-    if (i >= 0) fk[i].click(); else if (e.key === '0') fk[7].click();
+    const i = '123456'.indexOf(e.key);
+    if (i >= 0) fk[i].click(); else if (e.key === '0') fk[6].click();
   });
 
   // status line shows the current section
   const where = document.getElementById('where'), menu = document.querySelectorAll('.menu a[href^="#"]');
-  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts', os:'~/dornix.com/os'};
+  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts', about:'~/dornix.com/about'};
   const seen = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     const id = en.target.id; where.textContent = names[id] || names.top;
     menu.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id && id !== 'top'));
   }), {rootMargin:'-40% 0px -55% 0px'});
-  ['top','editor','compare','install','keys','os'].forEach(id => seen.observe(document.getElementById(id)));
+  ['top','editor','compare','install','keys','about'].forEach(id => seen.observe(document.getElementById(id)));
 
-  // concept terminal
-  const term = document.getElementById('term');
-  const scenes = [
-    [['p','user@dornix:~$ '],['c','set up python with vscode'],['o','\n\n> VS Code, Python 3.12, pandas, numpy\n> Proposed change:\n\n'],['h','environment.systemPackages = with pkgs; [\n  vscode\n  (python3.withPackages (ps: [ ps.pandas ps.numpy ]))\n];\n'],['o','\n> Build generation 42? [Y/n] '],['c','Y'],['o','\n> Done. Generation 41 stays in the boot menu.']],
-    [['p','user@dornix:~$ '],['c','my disk is almost full'],['o','\n\n> 14 old generations, 28 GB reclaimable.\n> Keeping the last 7 days:\n\n'],['h','$ nix-collect-garbage --delete-older-than 7d\n'],['o','\n> 24.5 GB freed.']]
-  ];
-  const cur = document.createElement('span'); cur.className = 'cur';
-  const draw = (scene, seg, ch) => {
-    term.textContent = '';
-    scene.forEach(([t,s], i) => {
-      if (i > seg) return;
-      const sp = document.createElement('span');
-      if (t !== 'o') sp.className = t;
-      sp.textContent = i < seg ? s : s.slice(0, ch);
-      term.appendChild(sp);
-    });
-    term.appendChild(cur);
-  };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(scenes[0], 99, 0);
-  else {
-    let sc = 0, seg = 0, ch = 0;
-    const step = () => {
-      const scene = scenes[sc];
-      if (seg >= scene.length) { setTimeout(() => { sc = (sc + 1) % scenes.length; seg = 0; ch = 0; step(); }, 3500); return; }
-      const [t, s] = scene[seg];
-      ch = t === 'p' ? s.length : ch + (t === 'c' ? 1 : 3);
-      draw(scene, seg, ch);
-      if (ch >= s.length) { seg++; ch = 0; setTimeout(step, t === 'c' ? 600 : 900); }
-      else setTimeout(step, t === 'c' ? 55 : 18);
-    };
-    const go = new IntersectionObserver(es => { if (es[0].isIntersecting) { go.disconnect(); step(); } });
-    go.observe(term);
-  }
 }
 </script>
 </body>
