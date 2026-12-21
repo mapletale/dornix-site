@@ -1,27 +1,19 @@
 # dornix.com
 
-Source of the [dornix.com](https://dornix.com/) website.
+Source of the [dornix.com](https://dornix.com/) website, served by GitHub Pages.
 
-- `public/` is the site itself: `index.html` and `assets/`. Everything in it is copied to the server as is.
-- `.github/workflows/deploy.yml` uploads `public/` to the web server over SSH (rsync) on every push to `main`
-  that changes the site. It can also be started by hand from the Actions tab (Deploy → Run workflow).
+- `public/` is the site itself: `index.html`, `assets/` and `CNAME` (the custom domain).
+- `.github/workflows/pages.yml` publishes `public/` to GitHub Pages on every push to `main`.
+  It can also be started by hand from the Actions tab (Pages → Run workflow).
 
-Files are only added or overwritten on the server, never deleted, so anything else in the web root stays.
+## One-time setup
 
-## Deploy secrets
-
-Set in Settings → Secrets and variables → Actions:
-
-| Secret | Value |
-|---|---|
-| `SSH_HOST` | server address, e.g. `dornix.com` or an IP |
-| `SSH_USER` | user that owns the web root |
-| `SSH_PORT` | SSH port, optional (default 22) |
-| `SSH_PATH` | absolute path of the web root, e.g. `/var/www/dornix.com` |
-| `SSH_PRIVATE_KEY` | private half of a key made only for deploys |
-| `SSH_KNOWN_HOSTS` | output of `ssh-keyscan -p PORT HOST` |
-
-Until all of them are set, the workflow runs but skips the upload.
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Settings → Pages → Custom domain: `dornix.com`, then **Enforce HTTPS** once the certificate is issued.
+3. DNS at the registrar:
+   - `dornix.com`: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+     (optionally AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`)
+   - `www`: CNAME `mapletale.github.io`
 
 ## Preview locally
 
