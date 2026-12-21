@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dornix Editor — the word processor for your terminal</title>
+<meta name="claude:search" content="Website for Dornix, software for the terminal, styled as a classic blue text-mode screen with a menu bar, double-line frames and a function key bar. It presents Dornix Editor (ded), a word processor for the terminal, with screenshots, a comparison with nano, micro and vim, shortcuts and an install command, and Dornix OS, an operating system in research. Retro DOS word processor look.">
+<meta name="description" content="Dornix Editor (ded) is a word processor for the terminal: F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect, DOCX export and lossless Cyrillic encodings. Free and open source (MIT) for Linux, macOS and Windows.">
+<meta name="keywords" content="Dornix, Dornix Editor, ded, terminal text editor, console editor, TUI, text mode, curses, Python, Dornix OS">
+<meta name="author" content="Dornix">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0000aa">
+<link rel="canonical" href="https://dornix.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dornix">
+<meta property="og:title" content="Dornix Editor — the word processor for your terminal">
+<meta property="og:description" content="F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect and DOCX export. Free and open source.">
+<meta property="og:url" content="https://dornix.com/">
+<meta property="og:image" content="https://dornix.com/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230000aa'/%3E%3Cpath d='M3 4h4v1H3zM3 11h4v1H3zM3 4h1v8H3zM7 5h1v1H7zM8 6h1v4H8zM7 10h1v1H7zM10 11h3v1h-3z' fill='%23ffff55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --blue:#0000aa; --cyan:#00aaaa; --gray:#aaaaaa; --dgray:#555555; --white:#ffffff;
+  --yellow:#ffff55; --lcyan:#55ffff; --red:#aa0000; --black:#000000; --text:#d0d0d0;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:3em;background:var(--blue)}
+body{background:var(--blue);color:var(--text);font:16px/1.5 var(--mono);overflow-x:clip;padding-bottom:3em}
+a{color:var(--yellow);text-decoration:none}
+a:hover{background:var(--cyan);color:var(--black)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+b,strong{color:var(--white);font-weight:700}
+.page{max-width:100ch;margin:0 auto;padding:0 2ch}
+
+/* top menu bar */
+.menu{position:sticky;top:0;z-index:10;background:var(--cyan);color:var(--black);display:flex;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;color:var(--black);padding:.25em 1.5ch;display:block}
+.menu a u{text-decoration:none;color:var(--white);font-weight:700}
+.menu a:hover,.menu a.on{background:var(--black);color:var(--white)}
+.menu a:hover u,.menu a.on u{color:var(--yellow)}
+.menu .r{flex:none;margin-left:auto;padding:.25em 1.5ch;color:var(--dgray)}
+
+/* bottom status + F-key bar */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:10}
+.status{background:var(--cyan);color:var(--black);display:flex;gap:3ch;padding:0 1ch;white-space:nowrap;overflow:hidden}
+.status span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis}
+.fkeys{display:flex;background:var(--cyan);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.fkeys::-webkit-scrollbar{display:none}
+.fkeys a{flex:1 0 auto;color:var(--black);padding-right:1ch;display:flex}
+.fkeys a i{font-style:normal;background:var(--black);color:var(--white);font-weight:700;padding:0 .2ch 0 .6ch}
+.fkeys a span{padding-left:.3ch}
+.fkeys a:hover{background:var(--black);color:var(--yellow)}
+
+/* banner */
+.hero{padding:3em 0 2em}
+.banner{display:block;width:min(100%,46ch);height:auto;margin-bottom:2em}
+.hero p{max-width:72ch;margin-bottom:1em}
+.hero .tag{color:var(--lcyan)}
+h1{font-size:clamp(1.5em,3.4vw,2em);line-height:1.25;color:var(--white);margin-bottom:.75em;font-weight:700}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
+.pillars h3{color:var(--yellow);margin-top:1.5em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:52ch}
+th,td{text-align:center;padding:.35em 1ch;border:1px solid var(--dgray);color:var(--gray)}
+th:first-child,td:first-child{text-align:left;color:var(--text)}
+th{color:var(--white)}
+th:nth-child(2),td.y{color:var(--black);background:var(--cyan);font-weight:700}
+th:nth-child(2){color:var(--white)}
+.note{color:var(--gray);margin-top:1em}
+
+/* framed windows */
+.win{position:relative;border:4px double var(--white);padding:1.5em 3ch 1.25em;margin:3em 0}
+.win > h2{position:absolute;top:-.8em;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--yellow);font-size:1em;font-weight:700;padding:0 1ch;white-space:nowrap}
+.win.single{border:2px solid var(--gray)}
+.win p+p{margin-top:1em}
+h3{font-size:1em;color:var(--white);font-weight:700;margin:1.5em 0 .5em}
+h3:first-child{margin-top:0}
+
+/* screenshot window with classic shadow */
+.screen{position:relative;margin:2em 2ch 2.5em 0;box-shadow:2ch 1.2em 0 var(--black);background:var(--black)}
+.screen img{display:block;width:100%;height:auto}
+.screen a{display:block}.screen a:hover{background:none}
+.caption{color:var(--gray);margin-top:-1em;margin-bottom:1em}
+
+/* dialog (gray box) */
+.dialog{background:var(--gray);color:var(--black);padding:.6em;box-shadow:2ch 1.2em 0 var(--black);margin:2em 2ch 2.5em 0}
+.dialog .in{border:4px double var(--white);padding:1.25em 2ch 1em;position:relative}
+.dialog h2{position:absolute;top:-.85em;left:50%;transform:translateX(-50%);background:var(--gray);color:var(--red);font-size:1em;padding:0 1ch;white-space:nowrap}
+.dialog p{margin:.25em 0}
+.dialog .hot{color:var(--red)}
+.field{display:flex;align-items:center;background:var(--blue);color:var(--yellow);padding:.35em 1ch;margin:.25em 0 .75em;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.field code{font:inherit}
+.radio{display:flex;flex-wrap:wrap;gap:0 3ch;margin-bottom:.5em}
+.radio button{all:unset;cursor:pointer;padding:.2em 0;min-height:44px;display:flex;align-items:center}
+.radio button:focus-visible{outline:2px solid var(--blue)}
+.radio button::before{content:"( ) ";white-space:pre}
+.radio button[aria-pressed=true]::before{content:"(•) "}
+.btns{display:flex;flex-wrap:wrap;gap:1em 3ch;margin-top:.75em}
+.btn{all:unset;cursor:pointer;display:inline-block;background:var(--cyan);color:var(--black);padding:.15em 1ch;box-shadow:1ch .5em 0 var(--black);white-space:pre}
+.btn:hover,.btn:focus-visible{background:var(--white);color:var(--black);outline:none}
+.btn.def{background:var(--white)}
+.btn.def:hover,.btn.def:focus-visible{background:var(--yellow)}
+.dialog small{display:block;margin-top:1.25em;color:var(--black);font-size:1em}
+.dialog small code{color:var(--blue);font:inherit;font-weight:700}
+
+/* lists and tables */
+ul.sq{list-style:none}
+ul.sq li{padding-left:3ch;text-indent:-3ch;margin:.35em 0}
+ul.sq li::before{content:"■  ";color:var(--lcyan)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
+.keys div{display:flex;justify-content:space-between;gap:2ch;border-bottom:1px dotted var(--dgray);padding:.2em 0}
+.keys kbd{font:inherit;color:var(--white)}
+.tabs{display:flex;gap:0;margin:3em 0 .5em;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;padding:.2em 1.5ch;color:var(--text);min-height:44px;display:flex;align-items:center}
+.tabs button[aria-selected=true]{background:var(--cyan);color:var(--black)}
+.tabs button:hover{color:var(--white)}
+.tabs button[aria-selected=true]:hover{color:var(--black)}
+.tabs button:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+figure{display:none}
+figure.on{display:block}
+figure .screen{margin-top:.5em}
+
+/* concept terminal */
+.term{background:var(--black);color:var(--gray);padding:1em 2ch;height:20em;overflow:hidden;white-space:pre-wrap;margin:1.5em 0 1.5em}
+.term .p{color:var(--lcyan)}.term .c{color:var(--white)}.term .h{color:#55ff55}
+.cur{display:inline-block;width:1ch;height:1.1em;background:var(--gray);vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+form.wait{display:flex;flex-wrap:wrap;gap:1em 3ch;align-items:center;margin-top:1em}
+form.wait input{flex:1 1 30ch;font:16px var(--mono);background:var(--black);color:var(--yellow);border:0;padding:.5em 1ch;min-height:44px}
+form.wait input::placeholder{color:#777}
+form.wait input:focus{outline:2px solid var(--white)}
+#formmsg{margin-top:1em;min-height:1.5em}
+
+footer{color:var(--gray);text-align:center;padding:2em 0 3em}
+
+@media(max-width:700px){
+  body{font-size:15px}
+  .cols,.keys,.pillars{grid-template-columns:minmax(0,1fr)}
+  .win{padding:1.5em 1.5ch 1em}
+  .screen,.dialog{margin-right:1ch;box-shadow:1ch .7em 0 var(--black)}
+  .status span+span{display:none}
+  table{font-size:13px;min-width:0}
+  th,td{padding:.3em .6ch}
+}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Main">
+  <a href="#top"><u>D</u>ornix</a>
+  <a href="#editor"><u>E</u>ditor</a>
+  <a href="#compare"><u>C</u>ompare</a>
+  <a href="#install"><u>I</u>nstall</a>
+  <a href="#keys">S<u>h</u>ortcuts</a>
+  <a href="#os"><u>O</u>S</a>
+  <a href="https://github.com/mapletale/dornix-editor"><u>S</u>ource</a>
+  <span class="r">ded 0.4.3</span>
+</nav>
+
+<main class="page" id="top">
+
+<section class="hero">
+<svg class="banner" viewBox="0 0 282 66" role="img" aria-label="Dornix"><g fill="#000" transform="translate(6 6)"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g><g fill="#ffff55"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g></svg>
+  <h1>The word processor for your terminal.</h1>
+  <p>Dornix Editor brings back the classic DOS word processor: every command in an F10 menu, tables drawn with the arrow keys, spell check and proper typography. And it opens the old Cyrillic files other editors turn into gibberish.</p>
+  <p class="tag">Free and open source (MIT) · Linux, macOS, Windows · <a href="#install">Install in one command</a></p>
+</section>
+
+<div class="screen"><a href="assets/ded-main.webp" aria-label="Open full-size screenshot"><img src="assets/ded-main.webp" width="1800" height="960" alt="Dornix Editor in the classic blue theme: menu bar, a document with a double-line table, Russian and Greek text, spelling mistakes underlined, status line and function key bar"></a>
+</div>
+
+<section class="win" id="editor">
+  <h2>Made for text, not code</h2>
+  <p>Terminal editors are built for programmers. <b>ded</b> is built for people who write: notes, letters, reports, README files, logs and tables, on a laptop or on a server over ssh.</p>
+  <div class="pillars">
+    <div>
+      <h3>Draw tables with the arrow keys</h3>
+      <p>Press <b>F4</b> and move. Single and double lines join into ╬ ╪ ┼ by themselves. Select a column with Alt+Shift+arrows, frame it with Ctrl+B, sort it, total it.</p>
+    </div>
+    <div>
+      <h3>Write clean, correct text</h3>
+      <p>English, Russian and French spelling, underlined as you type. AutoCorrect sets “quotes”, «ёлочки» and dashes. Fill or justify paragraphs, then export to DOCX, RTF, HTML or PDF, or print.</p>
+    </div>
+    <div>
+      <h3>Open any file, lose nothing</h3>
+      <p>CP866, KOI8-R, Windows-1251, UTF-16 and more are detected and saved back exactly as they were. Hidden characters can be shown, so nothing invisible slips into your text.</p>
+    </div>
+    <div>
+      <h3>Nothing to memorise</h3>
+      <p>Menus show every command with its key. The bottom line says what F1 to F10 do. Ctrl+C, Ctrl+V and Ctrl+S work as you expect, and Alt+letter works in any keyboard layout.</p>
+    </div>
+  </div>
+</section>
+
+<section class="win" id="compare">
+  <h2>How it compares</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Out of the box</th><th>ded</th><th>nano</th><th>micro</th><th>vim</th></tr></thead>
+    <tbody>
+      <tr><td>Menu with every command</td><td class="y">yes</td><td>no</td><td>no</td><td>no</td></tr>
+      <tr><td>Draw boxes and tables</td><td class="y">yes</td><td>no</td><td>no</td><td>plugin</td></tr>
+      <tr><td>Spell check, en/ru/fr included</td><td class="y">yes</td><td>external</td><td>plugin</td><td>yes</td></tr>
+      <tr><td>Typographic AutoCorrect</td><td class="y">yes</td><td>no</td><td>no</td><td>no</td></tr>
+      <tr><td>Justify to both margins</td><td class="y">yes</td><td>no</td><td>no</td><td>add-on</td></tr>
+      <tr><td>Export to DOCX and RTF</td><td class="y">yes</td><td>no</td><td>no</td><td>no</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">nano, micro and vim are excellent editors for code and config files. ded is for when the file is text.</p>
+
+  <h3>Also inside</h3>
+  <div class="cols">
+    <ul class="sq">
+      <li>Syntax highlighting for 15+ languages</li>
+      <li>Many windows, split screen, bookmarks</li>
+      <li>Macros and clipboard history</li>
+    </ul>
+    <ul class="sq">
+      <li>Hex view, calculator, word completion</li>
+      <li>Atomic saves, autosave, crash recovery</li>
+      <li>Interface in English, Russian, French</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-label="Screenshots">
+  <div class="tabs" role="tablist" aria-label="Screenshots">
+    <button role="tab" aria-selected="true">Writing</button>
+    <button role="tab" aria-selected="false">Dialogs</button>
+    <button role="tab" aria-selected="false">Code</button>
+  </div>
+  <figure class="on"><div class="screen"><a href="assets/ded-main.webp" aria-label="Open full-size screenshot"><img src="assets/ded-main.webp" width="1800" height="960" loading="lazy" alt="A document with a box-drawing table and mixed scripts"></a></div><figcaption class="caption">Box drawing, mixed scripts, spelling underlined as you type.</figcaption></figure>
+  <figure><div class="screen"><a href="assets/ded-dialog.webp" aria-label="Open full-size screenshot"><img src="assets/ded-dialog.webp" width="1800" height="960" loading="lazy" alt="The Replace dialog with Find and Replace fields and option checkboxes"></a></div><figcaption class="caption">Dialogs you can read at a glance. Enter is OK, Esc is Cancel.</figcaption></figure>
+  <figure><div class="screen"><a href="assets/ded-code.webp" aria-label="Open full-size screenshot"><img src="assets/ded-code.webp" width="1800" height="1120" loading="lazy" alt="A Python file with syntax highlighting and line numbers"></a></div><figcaption class="caption">Syntax highlighting and line numbers for code.</figcaption></figure>
+</section>
+
+<section class="dialog" id="install" aria-labelledby="inst-h">
+  <div class="in">
+    <h2 id="inst-h">Install</h2>
+    <p><span class="hot">M</span>ethod:</p>
+    <div class="radio" id="method">
+      <button type="button" aria-pressed="true" data-cmd="pipx install git+https://github.com/mapletale/dornix-editor.git">pipx</button>
+      <button type="button" aria-pressed="false" data-cmd="pip install --user git+https://github.com/mapletale/dornix-editor.git">pip</button>
+      <button type="button" aria-pressed="false" data-cmd="pipx install --force git+https://github.com/mapletale/dornix-editor.git">Update</button>
+    </div>
+    <p><span class="hot">C</span>ommand:</p>
+    <div class="field"><code id="cmd">pipx install git+https://github.com/mapletale/dornix-editor.git</code></div>
+    <div class="btns">
+      <button class="btn def" id="copy" type="button">  Copy  </button>
+      <a class="btn" href="https://github.com/mapletale/dornix-editor"> Source </a>
+      <a class="btn" href="https://github.com/mapletale/dornix-editor#readme"> Manual </a>
+      <a class="btn" href="https://github.com/mapletale/dornix-editor/issues"> Report a bug </a>
+    </div>
+    <small>Then type <code>ded</code> or <code>ded notes.txt</code>. Requires Python 3.8 or newer.</small>
+  </div>
+</section>
+
+<section class="win" id="keys">
+  <h2>Shortcuts</h2>
+  <div class="keys">
+    <div><span>Help</span><kbd>F1</kbd></div>
+    <div><span>Find</span><kbd>F7</kbd></div>
+    <div><span>Save</span><kbd>F2</kbd></div>
+    <div><span>Delete line</span><kbd>F8</kbd></div>
+    <div><span>Open</span><kbd>F3</kbd></div>
+    <div><span>Format paragraph</span><kbd>F9</kbd></div>
+    <div><span>Box drawing</span><kbd>F4</kbd></div>
+    <div><span>Menu</span><kbd>F10</kbd></div>
+    <div><span>Date and time</span><kbd>F5</kbd></div>
+    <div><span>Spelling</span><kbd>Ctrl+F7</kbd></div>
+    <div><span>Next window</span><kbd>F6</kbd></div>
+    <div><span>Undo / redo</span><kbd>Ctrl+Z / Y</kbd></div>
+  </div>
+  <p style="margin-top:1em">Ctrl+C, Ctrl+V and Ctrl+S work as everywhere else. Every key can be changed in <b>keys.json</b>.</p>
+</section>
+
+<section class="win single" id="os">
+  <h2>Dornix OS · in research</h2>
+  <p>An operating system you configure by saying what you want. A local model turns the request into declarative NixOS configuration, shows it to you before anything changes, and every change can be rolled back at boot. Nothing leaves your machine.</p>
+  <div class="term" id="term" aria-hidden="true"></div>
+  <p>Leave an address to hear when there is something to try.</p>
+  <form class="wait" id="wait" action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
+    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+    <button class="btn def" type="submit">  Notify me  </button>
+  </form>
+  <p id="formmsg" role="status"></p>
+</section>
+
+<footer>© 2026 Dornix · Dornix Editor is open source under the MIT License · <a href="https://github.com/mapletale/dornix-editor">github.com/mapletale/dornix-editor</a></footer>
+
+</main>
+
+<div class="bottom">
+  <div class="status"><span id="where">~/dornix.com</span><span>UTF-8</span><span>LF</span><span>INS</span></div>
+  <nav class="fkeys" aria-label="Function keys">
+    <a href="https://github.com/mapletale/dornix-editor#readme"><i>1</i><span>Help</span></a>
+    <a href="#install"><i>2</i><span>Install</span></a>
+    <a href="https://github.com/mapletale/dornix-editor"><i>3</i><span>Source</span></a>
+    <a href="#editor"><i>4</i><span>Editor</span></a>
+    <a href="#keys"><i>5</i><span>Keys</span></a>
+    <a href="#os"><i>6</i><span>OS</span></a>
+    <a href="https://github.com/mapletale/dornix-editor/issues"><i>7</i><span>Bugs</span></a>
+    <a href="#top"><i>10</i><span>Top</span></a>
+  </nav>
+</div>
+
+<script>
+{
+  // screenshot tabs
+  const tabs = [...document.querySelectorAll('[role=tab]')], figs = document.querySelectorAll('figure');
+  const pick = n => { tabs.forEach((t,i) => t.setAttribute('aria-selected', i === n)); figs.forEach((f,i) => f.classList.toggle('on', i === n)); };
+  tabs.forEach((t,n) => {
+    t.addEventListener('click', () => pick(n));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const m = (n + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; pick(m); tabs[m].focus(); }
+    });
+  });
+
+  // install method
+  const cmd = document.getElementById('cmd'), radios = document.querySelectorAll('#method button');
+  radios.forEach(b => b.addEventListener('click', () => {
+    radios.forEach(r => r.setAttribute('aria-pressed', r === b)); cmd.textContent = b.dataset.cmd;
+  }));
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(cmd.textContent); copy.textContent = ' Copied '; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(cmd); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; }
+    setTimeout(() => { copy.textContent = '  Copy  '; }, 1600);
+  });
+
+  // waitlist
+  const form = document.getElementById('wait'), msg = document.getElementById('formmsg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.action.includes('YOUR_FORM_ID')) { msg.textContent = 'The list opens soon. Thank you.'; return; }
+    msg.textContent = 'Sending...';
+    try {
+      const r = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+      msg.textContent = r.ok ? 'Done. We will write when there is news.' : 'Error. Please try again.';
+      if (r.ok) form.reset();
+    } catch (err) { msg.textContent = 'Network error. Please try again.'; }
+  });
+
+  // number keys work like the function key bar
+  const fk = [...document.querySelectorAll('.fkeys a')];
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    const i = '1234567'.indexOf(e.key);
+    if (i >= 0) fk[i].click(); else if (e.key === '0') fk[7].click();
+  });
+
+  // status line shows the current section
+  const where = document.getElementById('where'), menu = document.querySelectorAll('.menu a[href^="#"]');
+  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts', os:'~/dornix.com/os'};
+  const seen = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const id = en.target.id; where.textContent = names[id] || names.top;
+    menu.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id && id !== 'top'));
+  }), {rootMargin:'-40% 0px -55% 0px'});
+  ['top','editor','compare','install','keys','os'].forEach(id => seen.observe(document.getElementById(id)));
+
+  // concept terminal
+  const term = document.getElementById('term');
+  const scenes = [
+    [['p','user@dornix:~$ '],['c','set up python with vscode'],['o','\n\n> VS Code, Python 3.12, pandas, numpy\n> Proposed change:\n\n'],['h','environment.systemPackages = with pkgs; [\n  vscode\n  (python3.withPackages (ps: [ ps.pandas ps.numpy ]))\n];\n'],['o','\n> Build generation 42? [Y/n] '],['c','Y'],['o','\n> Done. Generation 41 stays in the boot menu.']],
+    [['p','user@dornix:~$ '],['c','my disk is almost full'],['o','\n\n> 14 old generations, 28 GB reclaimable.\n> Keeping the last 7 days:\n\n'],['h','$ nix-collect-garbage --delete-older-than 7d\n'],['o','\n> 24.5 GB freed.']]
+  ];
+  const cur = document.createElement('span'); cur.className = 'cur';
+  const draw = (scene, seg, ch) => {
+    term.textContent = '';
+    scene.forEach(([t,s], i) => {
+      if (i > seg) return;
+      const sp = document.createElement('span');
+      if (t !== 'o') sp.className = t;
+      sp.textContent = i < seg ? s : s.slice(0, ch);
+      term.appendChild(sp);
+    });
+    term.appendChild(cur);
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(scenes[0], 99, 0);
+  else {
+    let sc = 0, seg = 0, ch = 0;
+    const step = () => {
+      const scene = scenes[sc];
+      if (seg >= scene.length) { setTimeout(() => { sc = (sc + 1) % scenes.length; seg = 0; ch = 0; step(); }, 3500); return; }
+      const [t, s] = scene[seg];
+      ch = t === 'p' ? s.length : ch + (t === 'c' ? 1 : 3);
+      draw(scene, seg, ch);
+      if (ch >= s.length) { seg++; ch = 0; setTimeout(step, t === 'c' ? 600 : 900); }
+      else setTimeout(step, t === 'c' ? 55 : 18);
+    };
+    const go = new IntersectionObserver(es => { if (es[0].isIntersecting) { go.disconnect(); step(); } });
+    go.observe(term);
+  }
+}
+</script>
+</body>
+</html>
