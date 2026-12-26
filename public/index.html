@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dornix Software — Modern software for your terminal</title>
-<meta name="claude:search" content="Website for Dornix Software, modern software for the terminal, styled as a classic blue text-mode screen with a menu bar, double-line frames and a function key bar. It presents Dornix Editor (ded), a word processor for the terminal, with screenshots, a reading mode for books, a comparison with nano, micro and vim, shortcuts and an install command. Retro DOS word processor look.">
-<meta name="description" content="Dornix Editor (ded) is a word processor for the terminal: F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect, DOCX export, lossless Cyrillic encodings and a reading mode for FB2 and EPUB books. Free and open source (MIT) for Linux, macOS and Windows.">
-<meta name="keywords" content="Dornix Software, Dornix Editor, ded, terminal word processor, terminal text editor, console editor, TUI, text mode, box drawing, Cyrillic encodings">
+<title>Dornix Software — Modern software, classic manners</title>
+<meta name="description" content="Dornix Editor (ded) is a word processor for the terminal with F10 menus, tables, spell check and DOCX export. Dornix Jukebox (dj) is a full-screen fifties jukebox for the music you own. Free and open source for Linux, macOS and Windows.">
+<meta name="keywords" content="Dornix Software, Dornix Editor, ded, terminal word processor, terminal text editor, console editor, TUI, text mode, box drawing, Cyrillic encodings, Dornix Jukebox, dj, jukebox, music player, FLAC player">
 <meta name="author" content="Dornix Software">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0000aa">
 <link rel="canonical" href="https://dornix.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dornix Software">
-<meta property="og:title" content="Dornix Editor — the word processor for your terminal">
-<meta property="og:description" content="F10 menus, tables drawn with the arrow keys, spell check, AutoCorrect and DOCX export. Free and open source.">
+<meta property="og:title" content="Dornix Software — Modern software, classic manners">
+<meta property="og:description" content="A word processor for your terminal and a fifties jukebox for the music you own. Free and open source.">
 <meta property="og:url" content="https://dornix.com/">
 <meta property="og:image" content="https://dornix.com/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,7 +68,7 @@ h1{font-size:clamp(1.5em,3.4vw,2em);line-height:1.25;color:var(--white);margin-b
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
 .lede{color:var(--yellow);margin:0 0 1em}
 .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch}
-.pillars h3{color:var(--yellow);margin-top:1.5em}
+.pillars h3,.pillars h3:first-child{color:var(--yellow);margin-top:1.5em}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:52ch}
 th,td{text-align:center;padding:.35em 1ch;border:1px solid var(--dgray);color:var(--gray)}
@@ -115,6 +114,14 @@ h3:first-child{margin-top:0}
 .dialog small{display:block;margin-top:1.25em;color:var(--black);font-size:1em}
 .dialog small code{color:var(--blue);font:inherit;font-weight:700}
 
+/* the two programs */
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4ch;margin-bottom:1em}
+.products .screen{margin-top:0}
+.products img{aspect-ratio:15/8;object-fit:cover}
+.products h2{font-size:1.25em;line-height:1.3;color:var(--white)}
+.products p{margin-top:.5em}
+.products .facts{color:var(--lcyan)}
+
 /* lists and tables */
 ul.sq{list-style:none}
 ul.sq li{padding-left:3ch;text-indent:-3ch;margin:.35em 0}
@@ -139,9 +146,10 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.about{margin-top:2.5em}}
 @media(max-width:700px){
   body{font-size:15px}
-  .cols,.cols2,.keys,.pillars{grid-template-columns:minmax(0,1fr)}
+  .cols,.cols2,.keys,.pillars,.products{grid-template-columns:minmax(0,1fr)}
   .win{padding:1.5em 1.5ch 1em}
   .screen,.dialog{margin-right:1ch;box-shadow:1ch .7em 0 var(--black)}
+  .products > div+div{margin-top:2.5em}
   .status span+span{display:none}
   table{font-size:13px;min-width:0}
   th,td{padding:.3em .6ch}
@@ -157,9 +165,10 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
   <a href="#compare"><u>C</u>ompare</a>
   <a href="#install"><u>I</u>nstall</a>
   <a href="#keys">S<u>h</u>ortcuts</a>
+  <a href="#jukebox"><u>J</u>ukebox</a>
   <a href="#about"><u>A</u>bout</a>
-  <a href="https://github.com/mapletale/dornix-editor"><u>S</u>ource</a>
-  <span class="r">ded 0.8.4</span>
+  <a href="https://github.com/mapletale"><u>S</u>ource</a>
+  <span class="r">ded 0.8.4 · dj 2.0.0</span>
 </nav>
 
 <main class="page" id="top">
@@ -167,20 +176,32 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 <section class="hero">
 <div class="lead">
 <svg class="banner" viewBox="0 0 282 66" role="img" aria-label="Dornix"><g fill="#000" transform="translate(6 6)"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g><g fill="#ffff55"><rect x="0" y="0" width="36.4" height="12.6"/><rect x="54" y="0" width="36.4" height="12.6"/><rect x="102" y="0" width="36.4" height="12.6"/><rect x="150" y="0" width="18.4" height="12.6"/><rect x="192" y="0" width="12.4" height="12.6"/><rect x="210" y="0" width="12.4" height="12.6"/><rect x="228" y="0" width="12.4" height="12.6"/><rect x="258" y="0" width="12.4" height="12.6"/><rect x="0" y="12" width="12.4" height="12.6"/><rect x="30" y="12" width="12.4" height="12.6"/><rect x="48" y="12" width="12.4" height="12.6"/><rect x="84" y="12" width="12.4" height="12.6"/><rect x="102" y="12" width="12.4" height="12.6"/><rect x="132" y="12" width="12.4" height="12.6"/><rect x="150" y="12" width="24.4" height="12.6"/><rect x="192" y="12" width="12.4" height="12.6"/><rect x="210" y="12" width="12.4" height="12.6"/><rect x="234" y="12" width="12.4" height="12.6"/><rect x="252" y="12" width="12.4" height="12.6"/><rect x="0" y="24" width="12.4" height="12.6"/><rect x="30" y="24" width="12.4" height="12.6"/><rect x="48" y="24" width="12.4" height="12.6"/><rect x="84" y="24" width="12.4" height="12.6"/><rect x="102" y="24" width="36.4" height="12.6"/><rect x="150" y="24" width="12.4" height="12.6"/><rect x="168" y="24" width="12.4" height="12.6"/><rect x="192" y="24" width="12.4" height="12.6"/><rect x="210" y="24" width="12.4" height="12.6"/><rect x="240" y="24" width="18.4" height="12.6"/><rect x="0" y="36" width="12.4" height="12.6"/><rect x="30" y="36" width="12.4" height="12.6"/><rect x="48" y="36" width="12.4" height="12.6"/><rect x="84" y="36" width="12.4" height="12.6"/><rect x="102" y="36" width="12.4" height="12.6"/><rect x="132" y="36" width="12.4" height="12.6"/><rect x="150" y="36" width="12.4" height="12.6"/><rect x="174" y="36" width="12.4" height="12.6"/><rect x="192" y="36" width="12.4" height="12.6"/><rect x="210" y="36" width="12.4" height="12.6"/><rect x="234" y="36" width="12.4" height="12.6"/><rect x="252" y="36" width="12.4" height="12.6"/><rect x="0" y="48" width="36.4" height="12.6"/><rect x="54" y="48" width="36.4" height="12.6"/><rect x="102" y="48" width="12.4" height="12.6"/><rect x="132" y="48" width="12.4" height="12.6"/><rect x="150" y="48" width="12.4" height="12.6"/><rect x="180" y="48" width="24.4" height="12.6"/><rect x="210" y="48" width="12.4" height="12.6"/><rect x="228" y="48" width="12.4" height="12.6"/><rect x="258" y="48" width="12.4" height="12.6"/></g></svg>
-  <h1>Modern software for your terminal.</h1>
-  <p><b>Dornix Software</b> makes programs that open instantly, show every command in a menu and never make you guess. The first one is <b>Dornix Editor</b>, the word processor for your terminal: every command in an F10 menu, tables drawn with the arrow keys, spell check and proper typography. And it opens the old Cyrillic files other editors turn into gibberish. When the writing is done, it reads books too.</p>
-  <p class="tag">Dornix Editor 0.8.4 · Free and open source (MIT) · Linux, macOS, Windows · <a href="#install">Install in one command</a></p>
+  <h1>Modern software, classic manners.</h1>
+  <p><b>Dornix Software</b> makes programs that open instantly, look like the good old days and never make you guess. There are two so far: <b>Dornix Editor</b>, a word processor for your terminal, and <b>Dornix Jukebox</b>, a fifties jukebox for the music you own.</p>
+  <p class="tag">Free and open source · Linux, macOS, Windows</p>
 </div>
 <aside class="win single about" id="about">
   <h2>About</h2>
-  <p>Dornix Software is an independent project by one developer. I make the kind of programs I miss: text-mode tools that put everything on screen, work fine over ssh and stay out of your way. No accounts, no telemetry.</p>
-  <p>Ideas and bug reports are welcome on <a href="https://github.com/mapletale/dornix-editor/issues">GitHub</a>.</p>
+  <p>Dornix Software is an independent project by one developer. I make the kind of programs I miss: they put everything on screen, do one job well and stay out of your way. No accounts, no telemetry.</p>
+  <p>Ideas and bug reports are welcome on GitHub, for the <a href="https://github.com/mapletale/dornix-editor/issues">editor</a> and the <a href="https://github.com/mapletale/dj/issues">jukebox</a>.</p>
   <p class="sig">— mapletale</p>
 </aside>
 </section>
 
-<div class="screen"><a href="assets/ded-main.webp" aria-label="Open full-size screenshot"><img src="assets/ded-main.webp" width="1800" height="960" alt="Dornix Editor in the classic blue theme: menu bar, a document with a double-line table, Russian and Greek text, spelling mistakes underlined, status line and function key bar"></a>
-</div>
+<section class="products" aria-label="Programs">
+  <div>
+    <div class="screen"><a href="#editor" aria-label="About Dornix Editor"><img src="assets/ded-main.webp" width="1800" height="960" alt="Dornix Editor in the classic blue theme: menu bar, a document with a double-line table, Russian and Greek text, spelling mistakes underlined, status line and function key bar"></a></div>
+    <h2>Dornix Editor</h2>
+    <p>The word processor for your terminal. Every command in an F10 menu, tables drawn with the arrow keys, spell check, and a reading mode for books.</p>
+    <p class="facts">ded 0.8.4 · MIT · <a href="#install">Install</a> · <a href="#editor">Read more</a></p>
+  </div>
+  <div>
+    <div class="screen"><a href="#jukebox" aria-label="About Dornix Jukebox"><img src="assets/dj-shelf.webp" width="1920" height="1080" alt="Dornix Jukebox: record sleeves on a shelf inside a glowing fifties jukebox, with a dial of letters and a Play button"></a></div>
+    <h2>Dornix Jukebox</h2>
+    <p>A fifties jukebox for the music you own. Flip through the records, click one, and it plays, across your whole screen.</p>
+    <p class="facts">dj 2.0.0 · GPL 3.0 · <a href="#get-jukebox">Download</a> · <a href="#jukebox">Read more</a></p>
+  </div>
+</section>
 
 <section class="win" id="editor">
   <h2>Dornix Editor</h2>
@@ -264,7 +285,7 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 
 <section class="dialog" id="install" aria-labelledby="inst-h">
   <div class="in">
-    <h2 id="inst-h">Install</h2>
+    <h2 id="inst-h">Install Dornix Editor</h2>
     <p><span class="hot">M</span>ethod:</p>
     <div class="radio" id="method">
       <button type="button" aria-pressed="true" data-cmd="pipx install dornix-editor">pipx</button>
@@ -274,7 +295,7 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
     <p><span class="hot">C</span>ommand:</p>
     <div class="field"><code id="cmd">pipx install dornix-editor</code></div>
     <div class="btns">
-      <button class="btn def" id="copy" type="button">  Copy  </button>
+      <button class="btn def" data-copy="cmd" type="button">  Copy  </button>
       <a class="btn" href="https://github.com/mapletale/dornix-editor"> Source </a>
       <a class="btn" href="https://github.com/mapletale/dornix-editor#readme"> Manual </a>
       <a class="btn" href="https://github.com/mapletale/dornix-editor/issues"> Report a bug </a>
@@ -284,7 +305,7 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
 </section>
 
 <section class="win" id="keys">
-  <h2>Shortcuts</h2>
+  <h2>Editor shortcuts</h2>
   <div class="keys">
     <div><span>Help</span><kbd>F1</kbd></div>
     <div><span>Find</span><kbd>F7</kbd></div>
@@ -304,7 +325,62 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
   <p style="margin-top:1em">Ctrl+C, Ctrl+V and Ctrl+S work as everywhere else. Every key can be changed in <b>keys.json</b>.</p>
 </section>
 
-<footer>© 2026 Dornix Software · Dornix Editor is open source under the MIT License · <a href="https://github.com/mapletale/dornix-editor">github.com/mapletale/dornix-editor</a></footer>
+<div id="jukebox">
+<section class="win">
+  <h2>Dornix Jukebox</h2>
+  <h3 class="lede">A fifties jukebox for the music you own.</h3>
+  <p>Point <b>dj</b> at your music folder and every album becomes a record on the shelf. Pick one: the record starts to turn, the needle drops, and the music plays. Press Stop and you are back at the shelf. One button, no playlists to manage.</p>
+  <div class="screen"><a href="assets/dj-playing.webp" aria-label="Open full-size screenshot"><img src="assets/dj-playing.webp" width="1920" height="1080" loading="lazy" alt="A record playing: the sleeve, the turning record under the tone arm, a card with the list of songs, a time dial and a red Stop button"></a></div>
+  <div class="pillars">
+    <div>
+      <h3>Plays nearly everything</h3>
+      <p>FLAC, ALAC, APE, WavPack, DSD, MP3, AAC, Opus and whatever else FFmpeg can read. Lossless files play at their native sample rate, and albums play without gaps.</p>
+    </div>
+    <div>
+      <h3>Finds the covers, or draws them</h3>
+      <p>Covers come from the album folder or from the files. An album without one gets a sleeve of its own in fifties style.</p>
+    </div>
+    <div>
+      <h3>Keeps playing</h3>
+      <p>A damaged file is skipped, not fatal. If the program ever crashes, it starts again by itself and goes on from the same place in the song.</p>
+    </div>
+    <div>
+      <h3>Stays offline</h3>
+      <p>The jukebox never goes online and sends nothing anywhere. Your music stays where it is.</p>
+    </div>
+  </div>
+  <h3>Controls</h3>
+  <div class="keys">
+    <div><span>Flip through records</span><kbd>Wheel, ← →</kbd></div>
+    <div><span>Find an artist</span><kbd>Type a name</kbd></div>
+    <div><span>Play</span><kbd>Click, Enter</kbd></div>
+    <div><span>Stop</span><kbd>Esc</kbd></div>
+    <div><span>Pause</span><kbd>Space</kbd></div>
+    <div><span>Volume</span><kbd>↑ ↓</kbd></div>
+    <div><span>Settings</span><kbd>F2</kbd></div>
+    <div><span>Leave</span><kbd>Ctrl+Q</kbd></div>
+  </div>
+</section>
+
+<section class="dialog" id="get-jukebox" aria-labelledby="get-h">
+  <div class="in">
+    <h2 id="get-h">Get Dornix Jukebox</h2>
+    <p>Windows 10 and 11, macOS 15 or later on Apple silicon, Linux on x86-64. The download page picks the file for your system and shows how to open it.</p>
+    <div class="btns">
+      <a class="btn def" href="https://mapletale.github.io/dj/"> Download </a>
+      <a class="btn" href="https://github.com/mapletale/dj"> Source </a>
+      <a class="btn" href="https://github.com/mapletale/dj/blob/HEAD/docs/music.md"> Music guide </a>
+      <a class="btn" href="https://github.com/mapletale/dj/issues"> Report a bug </a>
+    </div>
+    <p style="margin-top:1.5em">Or one command on <span class="hot">D</span>ebian 12, 13 and Ubuntu 24.04, 26.04:</p>
+    <div class="field"><code id="djcmd">bash -c "$(wget -nv -O- https://raw.githubusercontent.com/mapletale/dj/HEAD/install.sh)"</code></div>
+    <div class="btns"><button class="btn" data-copy="djcmd" type="button">  Copy  </button></div>
+    <small>Then type <code>dj</code>, or find Dornix Jukebox in the menu of programs.</small>
+  </div>
+</section>
+</div>
+
+<footer>© 2026 Dornix Software · Open source: <a href="https://github.com/mapletale/dornix-editor">Dornix Editor</a> under the MIT License, <a href="https://github.com/mapletale/dj">Dornix Jukebox</a> under the GPL 3.0 or later</footer>
 
 </main>
 
@@ -317,6 +393,7 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
     <a href="#editor"><i>4</i><span>Editor</span></a>
     <a href="#keys"><i>5</i><span>Keys</span></a>
     <a href="https://github.com/mapletale/dornix-editor/issues"><i>6</i><span>Bugs</span></a>
+    <a href="#jukebox"><i>7</i><span>Jukebox</span></a>
     <a href="#top"><i>10</i><span>Top</span></a>
   </nav>
 </div>
@@ -338,30 +415,30 @@ footer{color:var(--gray);text-align:center;padding:2em 0 3em}
   radios.forEach(b => b.addEventListener('click', () => {
     radios.forEach(r => r.setAttribute('aria-pressed', r === b)); cmd.textContent = b.dataset.cmd;
   }));
-  const copy = document.getElementById('copy');
-  copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(cmd.textContent); copy.textContent = ' Copied '; }
-    catch (e) { const r = document.createRange(); r.selectNodeContents(cmd); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; }
+  document.querySelectorAll('[data-copy]').forEach(copy => copy.addEventListener('click', async () => {
+    const text = document.getElementById(copy.dataset.copy);
+    try { await navigator.clipboard.writeText(text.textContent); copy.textContent = ' Copied '; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; }
     setTimeout(() => { copy.textContent = '  Copy  '; }, 1600);
-  });
+  }));
 
   // number keys work like the function key bar
   const fk = [...document.querySelectorAll('.fkeys a')];
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-    const i = '123456'.indexOf(e.key);
-    if (i >= 0) fk[i].click(); else if (e.key === '0') fk[6].click();
+    const i = '1234567'.indexOf(e.key);
+    if (i >= 0) fk[i].click(); else if (e.key === '0') fk[7].click();
   });
 
   // status line shows the current section
   const where = document.getElementById('where'), menu = document.querySelectorAll('.menu a[href^="#"]');
-  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', books:'~/dornix.com/books', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts'};
+  const names = {top:'~/dornix.com', editor:'~/dornix.com/editor', books:'~/dornix.com/books', compare:'~/dornix.com/compare', install:'~/dornix.com/install', keys:'~/dornix.com/shortcuts', jukebox:'~/dornix.com/jukebox'};
   const seen = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     const id = en.target.id; where.textContent = names[id] || names.top;
     menu.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id && id !== 'top'));
   }), {rootMargin:'-40% 0px -55% 0px'});
-  ['top','editor','books','compare','install','keys'].forEach(id => seen.observe(document.getElementById(id)));
+  ['top','editor','books','compare','install','keys','jukebox'].forEach(id => seen.observe(document.getElementById(id)));
 
 }
 </script>
